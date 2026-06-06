@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 기본사회 | 모두를 위한 AI 설명자료</title>
+  <style>
+    :root{
+      --navy:#071b3a; --navy2:#0a2a5c; --cyan:#44d9e6; --mint:#5ee7c5; --yellow:#ffd166;
+      --red:#ff6b6b; --blue:#2f80ed; --green:#219653; --purple:#7b61ff; --teal:#00a99d;
+      --ink:#172033; --muted:#5e6b82; --soft:#f5f8fc; --line:#dfe7f2; --card:#fff;
+      --shadow:0 18px 50px rgba(7,27,58,.11); --radius:24px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Apple SD Gothic Neo",Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.72;word-break:keep-all;overflow-wrap:normal} a{color:inherit;text-decoration:none}.container{max-width:1120px;margin:0 auto;padding:0 24px}.balance{text-wrap:balance}.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 22px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(223,231,242,.85)}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.03em;color:var(--navy);white-space:nowrap}.brand-mark{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,var(--cyan),var(--blue));box-shadow:0 8px 18px rgba(47,128,237,.25)}.nav{display:flex;gap:16px;font-size:13px;color:var(--muted);white-space:nowrap}.nav a:hover{color:var(--navy)}.top-actions{display:flex;align-items:center;gap:12px}.lang-switch{display:inline-flex;align-items:center;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:#fff;white-space:nowrap}.lang-switch a{font-size:12px;font-weight:900;color:var(--muted);padding:5px 8px;border-radius:999px}.lang-switch a.active{background:var(--navy);color:#fff}.lang-switch a:hover{color:var(--navy)}.lang-switch a.active:hover{color:#fff}
+
+    .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 8%,rgba(68,217,230,.22),transparent 31%),radial-gradient(circle at 15% 82%,rgba(255,209,102,.18),transparent 32%),linear-gradient(135deg,#061832 0%,#0A1F44 58%,#0b315f 100%);color:#fff;padding:86px 0 76px}.hero:before{content:"";position:absolute;right:-120px;bottom:-220px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}.hero:after{content:"";position:absolute;left:7%;top:23%;width:360px;height:360px;border-radius:50%;background:rgba(68,217,230,.05);filter:blur(2px)}.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.16fr .84fr;gap:52px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid rgba(128,222,234,.35);border-radius:999px;background:rgba(255,255,255,.06);color:#9cf4ff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan)}h1{font-size:clamp(44px,7vw,86px);line-height:1.04;letter-spacing:-.065em;margin:22px 0 22px;font-weight:950}h1 em{font-style:normal;color:#8ef5ff}.hero-lead{max-width:760px;font-size:clamp(17px,2.1vw,23px);line-height:1.65;color:rgba(255,255,255,.84);letter-spacing:-.025em}.hero-lead strong{color:#fff}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;font-weight:900;font-size:14px;transition:.2s transform,.2s box-shadow}.btn:hover{transform:translateY(-2px)}.btn-primary{background:#fff;color:var(--navy);box-shadow:0 12px 26px rgba(0,0,0,.18)}.btn-secondary{border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.06)}.hero-panel{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:32px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.22);backdrop-filter:blur(12px)}.panel-title{font-size:15px;color:rgba(255,255,255,.67);margin-bottom:14px}.big-question{font-size:30px;line-height:1.3;font-weight:950;letter-spacing:-.045em;margin-bottom:18px}.pulse-list{display:grid;gap:10px}.pulse{display:flex;align-items:flex-start;gap:12px;padding:13px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}.pulse .icon{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:rgba(68,217,230,.16);flex:0 0 auto}.pulse span{font-size:14px;color:rgba(255,255,255,.86)}
+
+    .section{padding:76px 0}.section.soft{background:var(--soft)}.section.dark{background:linear-gradient(135deg,#071b3a,#0b315f);color:#fff}.label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:14px}.label:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}.section.dark .label{color:#8ef5ff}.section-title{font-size:clamp(31px,4vw,54px);line-height:1.12;letter-spacing:-.055em;margin:0 0 18px;font-weight:950}.section-copy{max-width:820px;color:var(--muted);font-size:18px;line-height:1.82;letter-spacing:-.025em}.section.dark .section-copy{color:rgba(255,255,255,.78)}
+
+    .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 10px 32px rgba(7,27,58,.06)}.why-card h3{font-size:24px;letter-spacing:-.04em;line-height:1.25;margin:0 0 12px}.why-card p{margin:0;color:var(--muted);font-size:16px}.mini-flow{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:30px}.flow-step{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 14px;min-height:150px}.flow-step strong{display:block;font-size:15px;line-height:1.35;margin:10px 0 7px}.flow-step span{display:block;color:var(--muted);font-size:13px;line-height:1.55}.flow-num{width:28px;height:28px;border-radius:10px;background:#eaf3ff;color:var(--blue);font-weight:950;display:grid;place-items:center;font-size:13px}.flow-step:not(:last-child):after{content:none}
+
+    .question-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:34px}.q-card{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.09);border-radius:22px;padding:19px;min-height:210px;transition:.2s transform,.2s background}.q-card:hover{transform:translateY(-4px);background:rgba(255,255,255,.13)}.q-icon{font-size:28px;margin-bottom:12px}.q-card h3{font-size:20px;line-height:1.25;letter-spacing:-.04em;margin:0 0 10px}.q-card p{color:rgba(255,255,255,.72);font-size:14px;line-height:1.65;margin:0}.q-tag{display:inline-flex;margin-top:14px;padding:5px 9px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#b8f7ff;font-size:12px;font-weight:800}
+
+    .people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px}.person-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 32px rgba(7,27,58,.05)}.person-emoji{font-size:30px;margin-bottom:12px}.person-card h3{font-size:19px;line-height:1.3;letter-spacing:-.035em;margin:0 0 8px}.person-card p{font-size:14px;color:var(--muted);margin:0}.person-card .answer{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--ink);font-weight:800;line-height:1.5}
+
+    .tracks-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:26px}.filter-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.filter-btn{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:800;cursor:pointer}.filter-btn.active{background:var(--navy);border-color:var(--navy);color:#fff}.track-list{display:grid;gap:14px}.track{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 32px rgba(7,27,58,.055);overflow:hidden}.track-head{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:22px;cursor:pointer}.track-icon{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;font-size:25px;flex:0 0 auto}.track-kicker{font-size:12px;color:var(--muted);font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}.track-title{font-size:22px;font-weight:950;letter-spacing:-.035em;line-height:1.28}.track-sub{font-size:14px;color:var(--muted);line-height:1.55;margin-top:5px}.chev{font-size:24px;color:#8a98ad;transition:.2s transform}.track.open .chev{transform:rotate(180deg)}.track-body{display:none;padding:0 22px 24px}.track.open .track-body{display:block}.track-body-inner{border-top:1px solid var(--line);padding-top:20px;display:grid;grid-template-columns:1.18fr .82fr;gap:24px}.track-body p{margin:0 0 16px;color:#334057;font-size:15.5px;line-height:1.8}.action-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}.action-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#344056;line-height:1.62}.action-list li:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:8px;flex:0 0 auto}.track-side{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:18px}.side-title{font-size:13px;font-weight:950;color:var(--navy);letter-spacing:-.01em;margin-bottom:11px}.agency-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.agency{font-size:12px;font-weight:800;color:#42506a;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 9px}.plan-tags{display:flex;gap:6px;flex-wrap:wrap}.plan-tag{font-size:12px;font-weight:900;border-radius:999px;padding:5px 9px;background:#eaf3ff;color:#1f6fd1}.note{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:12px}.track[data-group="foundation"] .track-icon{background:#eaf3ff;color:#1f6fd1}.track[data-group="care"] .track-icon{background:#e9f8ef;color:#219653}.track[data-group="safety"] .track-icon{background:#fff0f0;color:#d94b4b}.track[data-group="culture"] .track-icon{background:#f2edff;color:#7b61ff}.track[data-group="democracy"] .track-icon{background:#e6fbf7;color:#008c82}.track[data-group="learning"] .track-icon{background:#fff7df;color:#b77900}
+
+    .timeline{margin-top:32px;position:relative}.time-row{display:grid;grid-template-columns:140px 24px 1fr;gap:16px;min-height:88px}.time-date{font-weight:950;color:var(--navy);letter-spacing:-.02em;padding-top:2px}.time-line{position:relative;display:flex;justify-content:center}.time-line:before{content:"";position:absolute;top:19px;bottom:-19px;width:2px;background:var(--line)}.time-row:last-child .time-line:before{display:none}.time-dot{position:relative;z-index:1;width:18px;height:18px;border:4px solid #fff;border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #b8d7ff}.time-box{padding-bottom:22px}.time-box h3{font-size:20px;line-height:1.25;margin:0 0 7px;letter-spacing:-.035em}.time-box p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}.now .time-dot{background:var(--cyan);box-shadow:0 0 0 4px rgba(68,217,230,.22)}.badge-now{display:inline-flex;margin-left:8px;font-size:11px;font-weight:950;color:#0a6570;background:#dffbff;border-radius:999px;padding:4px 8px;vertical-align:middle}.badge-next{display:inline-flex;margin-left:8px;font-size:11px;font-weight:950;color:#856100;background:#fff1c5;border-radius:999px;padding:4px 8px;vertical-align:middle}
+
+    .resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.resource{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(7,27,58,.05);transition:.2s transform}.resource:hover{transform:translateY(-3px)}.resource small{display:block;color:var(--blue);font-weight:950;margin-bottom:8px}.resource h3{font-size:18px;line-height:1.35;letter-spacing:-.03em;margin:0 0 8px}.resource p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}.footer{padding:28px 0;color:#6c7890;font-size:13px;border-top:1px solid var(--line)}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.source-note{max-width:760px}
+
+    @media (max-width:980px){.hero-inner,.why-grid,.track-body-inner{grid-template-columns:1fr}.question-grid,.people-grid,.resource-grid{grid-template-columns:1fr 1fr}.mini-flow{grid-template-columns:1fr}.flow-step{min-height:auto}.flow-step:not(:last-child):after{content:none}}
+    @media (max-width:720px){.topbar{align-items:center}.nav{display:none}.top-actions{margin-left:auto}.lang-switch a{font-size:11px;padding:4px 7px}.hero{padding:66px 0}.hero-panel{padding:20px}.big-question{font-size:24px}.section{padding:58px 0}.section-title{font-size:34px;line-height:1.16;letter-spacing:-.045em}.question-grid,.people-grid,.resource-grid{grid-template-columns:1fr}.tracks-head{display:block}.filter-row{justify-content:flex-start;margin-top:18px}.track-head{grid-template-columns:auto 1fr;gap:13px}.track-title{font-size:20px}.chev{grid-column:1/-1;justify-self:start}.time-row{grid-template-columns:86px 20px 1fr;gap:12px}.time-date{font-size:14px}.container{padding:0 18px}h1{letter-spacing:-.05em}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="AI 기본사회 홈"><span class="brand-mark"></span><span>AI 기본사회</span></a>
+    <div class="top-actions">
+      <nav class="nav" aria-label="주요 섹션">
+        <a href="#why">왜 필요한가</a><a href="#questions">5가지 질문</a><a href="#tracks">실행 방향</a><a href="#timeline">추진 현황</a><a href="#resources">관련 자료</a>
+      </nav>
+      <div class="lang-switch" aria-label="언어 선택"><a class="active" href="index.html">KR</a><a href="en.html">EN</a></div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>Public explainer · Korea AI strategy</div>
+          <h1 class="balance">모두를 위한 AI,<br><em>모두가 누리는 사회</em></h1>
+          <p class="hero-lead balance">AI는 이제 특정 기업이나 전문가만의 기술이 아니라, 의료·교육·노동·문화·안전 같은 일상의 인프라로 들어오고 있습니다. <strong>AI 기본사회</strong>는 이 변화가 일부의 기회로만 끝나지 않도록, 국민이 함께 이해하고 활용하고 보호받을 수 있는 방향을 세우는 시도입니다.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#questions">핵심 질문 보기</a><a class="btn btn-secondary" href="#tracks">실행 방향 보기</a></div>
+        </div>
+        <aside class="hero-panel" aria-label="핵심 질문">
+          <div class="panel-title">먼저, 이런 질문에서 출발합니다</div>
+          <div class="big-question balance">AI가 빨라질수록<br>사회는 무엇을 준비해야 할까요?</div>
+          <div class="pulse-list">
+            <div class="pulse"><div class="icon">🏥</div><span>병원과 돌봄이 부족한 곳에도 AI가 도움이 될 수 있을까?</span></div>
+            <div class="pulse"><div class="icon">🎓</div><span>AI를 잘 쓰는 사람과 못 쓰는 사람의 격차를 어떻게 줄일까?</span></div>
+            <div class="pulse"><div class="icon">🛡️</div><span>딥페이크와 보이스피싱 같은 AI 범죄로부터 어떻게 지킬까?</span></div>
+            <div class="pulse"><div class="icon">🗣️</div><span>AI의 방향을 누가, 어떤 절차로 함께 정할까?</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="why" class="section soft">
+      <div class="container">
+        <div class="label">Why it matters</div>
+        <h2 class="section-title balance">AI 기본사회는<br>국가 AI 전환의 사회적 방향을 정하는 일입니다</h2>
+        <p class="section-copy">핵심은 AI 기술 발전의 성과가 국민의 삶과 어떻게 연결되는지, 그리고 변화 과정에서 생길 수 있는 격차와 위험을 어떻게 줄일 것인지에 있습니다. 행동계획 전체는 AI 인프라, 산업·공공·지역 전환, 문화, 국방, AI 기본사회, 글로벌 이니셔티브를 함께 다루고 있습니다. 이 웹앱은 그중에서도 국민이 체감할 수 있는 접근성, 역량, 의료·복지, 안전, 공론장, 문화 전환의 흐름을 중심으로 설명합니다.</p>
+        <div class="why-grid">
+          <div class="why-card"><h3>기술의 속도와 사회의 속도를 맞추기</h3><p>AI 기술은 빠르게 발전하지만, 교육·의료·노동·복지 제도는 천천히 바뀝니다. 그 사이에 생기는 격차를 줄이려면 기술 정책과 사회 정책이 함께 움직여야 합니다.</p></div>
+          <div class="why-card"><h3>기회의 확산과 위험의 예방을 함께 보기</h3><p>AI는 생산성과 접근성을 높일 수 있지만, 딥페이크·사기·일자리 변화·디지털 소외 같은 위험도 만듭니다. AI 기본사회는 이 둘을 따로 보지 않고 함께 다룹니다.</p></div>
+        </div>
+        <div class="mini-flow" aria-label="달성 방향">
+          <div class="flow-step"><div class="flow-num">1</div><strong>기반을 구축합니다</strong><span>컴퓨팅, 데이터, 네트워크, 보안 인프라를 갖춥니다.</span></div>
+          <div class="flow-step"><div class="flow-num">2</div><strong>접근성을 높입니다</strong><span>공공·지역·중소기업·시민이 AI를 쓸 수 있게 만듭니다.</span></div>
+          <div class="flow-step"><div class="flow-num">3</div><strong>일상 서비스로 연결합니다</strong><span>의료, 복지, 교육, 문화, 행정에서 체감 가능한 변화를 만듭니다.</span></div>
+          <div class="flow-step"><div class="flow-num">4</div><strong>안전을 강화합니다</strong><span>AI 범죄, 보안, 개인정보, 금융 피해에 대응합니다.</span></div>
+          <div class="flow-step"><div class="flow-num">5</div><strong>함께 논의합니다</strong><span>윤리, 공론장, 거버넌스를 통해 사회적 합의를 만듭니다.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="questions" class="section dark">
+      <div class="container">
+        <div class="label">Five questions</div>
+        <h2 class="section-title balance">AI 기본사회가 다루는<br>다섯 가지 질문</h2>
+        <p class="section-copy">일반 국민에게는 “나에게 어떤 변화가 생기는가”가 중요합니다. 그래서 AI 기본사회는 다음 질문에 답하는 방식으로 설명할 수 있습니다.</p>
+        <div class="question-grid">
+          <article class="q-card"><div class="q-icon">🔓</div><h3>누구나 AI를 쓸 수 있을까?</h3><p>인프라와 서비스 접근성을 높여 지역, 소득, 직군에 따른 AI 활용 격차를 줄입니다.</p><span class="q-tag">접근권</span></article>
+          <article class="q-card"><div class="q-icon">📚</div><h3>AI를 어떻게 배울 수 있을까?</h3><p>전 국민 AI 역량, 생애주기별 교육, 현장 중심 재교육을 연결합니다.</p><span class="q-tag">역량</span></article>
+          <article class="q-card"><div class="q-icon">🏥</div><h3>의료·복지는 더 가까워질까?</h3><p>AI 공동진료, 예방적 복지, 돌봄 인프라로 필수서비스의 접근성을 높입니다.</p><span class="q-tag">기본서비스</span></article>
+          <article class="q-card"><div class="q-icon">🛡️</div><h3>AI 위험에서 안전할까?</h3><p>딥페이크, 보이스피싱, 개인정보 유통, 금융 피해에 대한 대응망을 만듭니다.</p><span class="q-tag">안전망</span></article>
+          <article class="q-card"><div class="q-icon">🗣️</div><h3>AI의 방향은 누가 정할까?</h3><p>윤리원칙, 공론장, 사회적 영향분석을 통해 시민과 이해관계자가 참여합니다.</p><span class="q-tag">민주적 거버넌스</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="label">Citizen view</div>
+        <h2 class="section-title balance">국민 입장에서 보면<br>이런 변화로 이어집니다</h2>
+        <p class="section-copy">정책의 이름은 조금 낯설 수 있지만, 목표는 단순합니다. AI가 나와 무관한 기술이 아니라, 필요한 순간에 도움을 받을 수 있는 공공적 기반이 되도록 만드는 것입니다.</p>
+        <div class="people-grid">
+          <article class="person-card"><div class="person-emoji">👵</div><h3>병원이 먼 지역 주민</h3><p>전문 진료를 받기 위해 멀리 이동해야 하는 부담이 큽니다.</p><div class="answer">AI 공동진료와 지역·필수의료 지원으로 접근성을 높입니다.</div></article>
+          <article class="person-card"><div class="person-emoji">🧑‍🎓</div><h3>AI를 처음 배우는 학생·시민</h3><p>AI를 써야 한다는 말은 많지만 어디서 어떻게 시작할지 어렵습니다.</p><div class="answer">생애주기별 AI 교육과 모두의 AI 서비스를 통해 출발선을 넓힙니다.</div></article>
+          <article class="person-card"><div class="person-emoji">👨‍💼</div><h3>일자리 변화가 걱정되는 직장인</h3><p>AI가 내 업무를 바꿀 때, 개인이 혼자 감당하기는 어렵습니다.</p><div class="answer">생애경제 전략, 재교육, 고용안전망을 함께 설계합니다.</div></article>
+          <article class="person-card"><div class="person-emoji">🎬</div><h3>AI를 활용하고 싶은 창작자</h3><p>AI 도구를 써보고 싶어도 데이터, 비용, 저작권, 수익배분 문제가 걸립니다.</p><div class="answer">문화 AX와 창작 생태계 지원으로 활용과 권리보호의 균형을 찾습니다.</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracks" class="section">
+      <div class="container">
+        <div class="tracks-head">
+          <div>
+            <div class="label">Action tracks</div>
+            <h2 class="section-title balance">기본사회를 향해<br>여러 실행 트랙이 함께 움직입니다</h2>
+            <p class="section-copy">아래 트랙은 공식 행동계획의 과제번호를 그대로 나열하기보다, 국민이 이해하기 쉬운 달성 방향으로 다시 묶은 것입니다. 각 항목을 열면 어떤 실행계획과 어느 부처의 움직임이 연결되는지 볼 수 있습니다.</p>
+          </div>
+          <div class="filter-row" aria-label="트랙 필터">
+            <button class="filter-btn active" data-filter="all">전체</button>
+            <button class="filter-btn" data-filter="foundation">기반</button>
+            <button class="filter-btn" data-filter="care">삶의 기반</button>
+            <button class="filter-btn" data-filter="safety">안전</button>
+            <button class="filter-btn" data-filter="culture">문화</button>
+            <button class="filter-btn" data-filter="democracy">참여</button>
+          </div>
+        </div>
+
+        <div class="track-list">
+          <article class="track open" data-group="foundation">
+            <div class="track-head" tabindex="0" role="button" aria-expanded="true"><div class="track-icon">🛣️</div><div><div class="track-kicker">AI access infrastructure</div><div class="track-title">누구나 AI를 쓸 수 있는 기반</div><div class="track-sub">컴퓨팅·데이터·네트워크·클라우드 접근성을 높여 AI 활용의 출발선을 넓힙니다.</div></div><div class="chev">⌄</div></div>
+            <div class="track-body"><div class="track-body-inner"><div><p>AI 기본사회가 가능하려면 먼저 ‘쓸 수 있는 기반’이 있어야 합니다. 행동계획은 GPU·NPU 같은 핵심 컴퓨팅, 지속가능한 데이터센터, 네트워크 고도화, 국가데이터 통합플랫폼, 데이터 공유 생태계를 함께 다룹니다. 이는 특정 기업만이 아니라 공공·지역·중소기업·연구자도 AI 자원에 접근할 수 있도록 만들기 위한 기반입니다.</p><ul class="action-list"><li>AI 인프라와 데이터센터를 확충하고 지역·공공 수요와 연결합니다.</li><li>민간·공공 데이터의 소재와 품질을 연결하는 통합 플랫폼을 준비합니다.</li><li>클라우드·바우처·지역 AI 데이터센터로 중소기업과 현장의 진입장벽을 낮춥니다.</li></ul></div><aside class="track-side"><div class="side-title">주요 연결 부처</div><div class="agency-row"><span class="agency">과기정통부</span><span class="agency">행안부</span><span class="agency">중기부</span><span class="agency">복지부</span><span class="agency">기후부</span></div><div class="side-title">연결되는 행동계획 영역</div><div class="plan-tags"><span class="plan-tag">AI 고속도로</span><span class="plan-tag">데이터 거버넌스</span><span class="plan-tag">지역 AX</span></div><div class="note">공식 행동계획상 ‘AI 혁신 생태계 조성’의 인프라 과제와 AI 기본사회의 접근권 목표가 맞물립니다.</div></aside></div></div>
+          </article>
+
+          <article class="track" data-group="learning">
+            <div class="track-head" tabindex="0" role="button" aria-expanded="false"><div class="track-icon">📚</div><div><div class="track-kicker">AI literacy & capability</div><div class="track-title">AI를 배우고 활용하는 역량</div><div class="track-sub">학교교육, 시민교육, 직군별 재교육을 연결해 AI 격차를 줄입니다.</div></div><div class="chev">⌄</div></div>
+            <div class="track-body"><div class="track-body-inner"><div><p>AI 시대의 격차는 단순히 기기를 갖고 있느냐가 아니라, AI를 이해하고 비판적으로 판단하며 실제 문제 해결에 활용할 수 있느냐에서 생깁니다. 행동계획은 국가교육 체계 혁신, 초중등 AI 교육, 교사 연수, 대학·대학원 인재 양성, 산업 AX 인재 양성을 함께 다룹니다.</p><ul class="action-list"><li>전 국민 AI 기본역량을 보장하는 학습 경로를 마련합니다.</li><li>초중등부터 고등교육·재직자 교육까지 연속적인 AI 교육 체계를 검토합니다.</li><li>AI 코디네이터, 지역대학 허브, 직군별 교육 콘텐츠로 현장 확산을 준비합니다.</li></ul></div><aside class="track-side"><div class="side-title">주요 연결 부처</div><div class="agency-row"><span class="agency">교육부</span><span class="agency">국교위</span><span class="agency">과기정통부</span><span class="agency">노동부</span><span class="agency">중기부</span></div><div class="side-title">연결되는 행동계획 영역</div><div class="plan-tags"><span class="plan-tag">AI 핵심인재</span><span class="plan-tag">전 국민 AI 역량</span><span class="plan-tag">산업 AX 인재</span></div><div class="note">웹앱에서는 과제번호 대신 “누가 어떤 역량을 갖추게 할 것인가”를 중심으로 보여줍니다.</div></aside></div></div>
+          </article>
+
+          <article class="track" data-group="care">
+            <div class="track-head" tabindex="0" role="button" aria-expanded="false"><div class="track-icon">🏥</div><div><div class="track-kicker">Health & care</div><div class="track-title">의료와 복지를 더 가까이</div><div class="track-sub">AI 기본의료, 예방적 복지, 돌봄 인프라를 통해 필수서비스 접근성을 높입니다.</div></div><div class="chev">⌄</div></div>
+            <div class="track-body"><div class="track-body-inner"><div><p>AI 기본사회에서 의료와 복지는 가장 직접적으로 체감될 수 있는 영역입니다. 지역 간 의료격차를 줄이기 위한 AI 공동진료, 응급의료 자원 연계, 보건의료 특화 파운데이션 모델, 신청주의를 넘어서는 예방적 복지, 인간-로봇 공존형 돌봄 실증이 함께 논의됩니다.</p><ul class="action-list"><li>지역·필수·공공의료를 AI로 보완하는 기본의료 전략을 준비합니다.</li><li>보건의료 데이터와 특화 파운데이션 모델 개발 기반을 마련합니다.</li><li>복지 사각지대를 줄이기 위해 AI 기반 예방적 복지와 돌봄 인프라를 검토합니다.</li></ul></div><aside class="track-side"><div class="side-title">주요 연결 부처</div><div class="agency-row"><span class="agency">복지부</span><span class="agency">과기정통부</span><span class="agency">질병청</span><span class="agency">지자체</span></div><div class="side-title">연결되는 행동계획 영역</div><div class="plan-tags"><span class="plan-tag">AI 기본의료</span><span class="plan-tag">복지·돌봄</span><span class="plan-tag">보건의료 데이터</span></div><div class="note">복지부는 AI 기본의료 전략을 준비 중이며, 의료 AI 실증과 데이터 기반 의료체계가 공개자료에서도 언급됩니다.</div></aside></div></div>
+          </article>
+
+          <article class="track" data-group="care">
+            <div class="track-head" tabindex="0" role="button" aria-expanded="false"><div class="track-icon">💼</div><div><div class="track-kicker">Work & life economy</div><div class="track-title">일자리 변화와 생애경제 대응</div><div class="track-sub">AI가 노동·소득·자산·금융에 미치는 영향을 보고, 중장기 지원방안을 설계합니다.</div></div><div class="chev">⌄</div></div>
+            <div class="track-body"><div class="track-body-inner"><div><p>AI 전환은 특정 직무의 자동화만이 아니라 생애 전반의 경제 구조를 바꿀 수 있습니다. 행동계획은 일자리 변화, 재교육, 고용안전망, 노동법 상담, 산재위험 예측, 생애경제 영향 연구를 묶어 ‘기술 변화에 대한 사회적 완충장치’를 만들고자 합니다.</p><ul class="action-list"><li>AI가 노동·소득·자산·금융에 미치는 영향을 연구합니다.</li><li>근로자 권리보호와 기업 혁신이 함께 가는 고용안정 방안을 검토합니다.</li><li>AI 노동법 상담, 산재 위험 자율점검·예측 시스템을 단계적으로 준비합니다.</li></ul></div><aside class="track-side"><div class="side-title">주요 연결 부처</div><div class="agency-row"><span class="agency">재정경제부</span><span class="agency">노동부</span><span class="agency">금융위</span><span class="agency">과기정통부</span><span class="agency">복지부</span></div><div class="side-title">연결되는 행동계획 영역</div><div class="plan-tags"><span class="plan-tag">생애경제</span><span class="plan-tag">일자리 혁신</span><span class="plan-tag">고용안전망</span></div><div class="note">정책의 초점은 “AI가 일자리를 없앤다/만든다”를 넘어, 변화의 비용을 개인에게만 떠넘기지 않는 체계를 설계하는 데 있습니다.</div></aside></div></div>
+          </article>
+
+          <article class="track" data-group="safety">
+            <div class="track-head" tabindex="0" role="button" aria-expanded="false"><div class="track-icon">🛡️</div><div><div class="track-kicker">Safety & trust</div><div class="track-title">AI 범죄와 금융 피해를 막는 안전망</div><div class="track-sub">딥페이크, 보이스피싱, 스푸핑, 개인정보 불법유통, 금융사기 대응을 연결합니다.</div></div><div class="chev">⌄</div></div>
+            <div class="track-body"><div class="track-body-inner"><div><p>AI가 편리한 도구가 되는 만큼, 범죄와 사기도 더 정교해질 수 있습니다. AI 기본사회는 국민이 AI를 활용하는 동시에 AI로부터 피해를 받지 않도록 보호 체계를 세우는 것을 중요한 축으로 봅니다. 여기에는 실시간 차단망, 원스톱 피해지원, 개인정보 보호, 금융안전망, AI 보안 생태계가 포함됩니다.</p><ul class="action-list"><li>통신사·금융회사·플랫폼이 참여하는 AI 실시간 차단망을 준비합니다.</li><li>피해 신고와 사후 조치를 연계하는 원스톱 지원체계를 검토합니다.</li><li>AI 기반 금융안정·포용 인프라와 금융역량 플랫폼을 중장기적으로 연결합니다.</li></ul></div><aside class="track-side"><div class="side-title">주요 연결 부처</div><div class="agency-row"><span class="agency">방송통신위원회</span><span class="agency">성평등가족부</span><span class="agency">경찰청</span><span class="agency">금융위원회</span><span class="agency">개인정보보호위원회</span><span class="agency">과기정통부</span></div><div class="side-title">연결되는 행동계획 영역</div><div class="plan-tags"><span class="plan-tag">AI 범죄 대응</span><span class="plan-tag">금융안전망</span><span class="plan-tag">AI 보안</span></div><div class="note">안전망은 규제만이 아니라 탐지·차단·신고·피해지원이 이어지는 서비스 흐름으로 보여주는 것이 좋습니다.</div></aside></div></div>
+          </article>
+
+          <article class="track" data-group="culture">
+            <div class="track-head" tabindex="0" role="button" aria-expanded="false"><div class="track-icon">🎬</div><div><div class="track-kicker">Culture AX</div><div class="track-title">창작자와 콘텐츠 산업의 AI 전환</div><div class="track-sub">문화는 16개 AI 기본사회 과제 안에만 갇히지 않고, 별도 전략분야와도 연결됩니다.</div></div><div class="chev">⌄</div></div>
+            <div class="track-body"><div class="track-body-inner"><div><p>문화 AX는 AI 기본사회 16개 과제만 보면 빠져 보일 수 있지만, 전체 행동계획에서는 ‘AI 기반 문화강국’이라는 별도 전략분야로 다뤄집니다. 창작자가 AI를 활용할 수 있는 도구·인프라·교육·펀드, 콘텐츠 기업과 AI 기업의 협력, 저작권과 수익배분의 균형은 AI의 혜택을 사회적으로 확산하는 중요한 통로입니다.</p><ul class="action-list"><li>AI 콘텐츠 펀드, 창작 플랫폼, 제작공정 혁신으로 중소 창작기업의 접근성을 높입니다.</li><li>AI 기업과 IP 보유 콘텐츠 기업 간 협력사업을 지원합니다.</li><li>저작권자의 권리보호와 정당한 보상을 전제로 AI 학습·활용 제도 개선을 검토합니다.</li></ul></div><aside class="track-side"><div class="side-title">주요 연결 부처</div><div class="agency-row"><span class="agency">문체부</span><span class="agency">과기정통부</span><span class="agency">방송통신위원회</span><span class="agency">지식재산처</span></div><div class="side-title">연결되는 행동계획 영역</div><div class="plan-tags"><span class="plan-tag">AI 기반 문화강국</span><span class="plan-tag">콘텐츠 AX</span><span class="plan-tag">저작권</span></div><div class="note">따라서 웹앱에서는 문화 영역을 “AI 기본사회와 맞닿은 확장 트랙”으로 배치했습니다.</div></aside></div></div>
+          </article>
+
+          <article class="track" data-group="democracy">
+            <div class="track-head" tabindex="0" role="button" aria-expanded="false"><div class="track-icon">🗣️</div><div><div class="track-kicker">Democratic governance</div><div class="track-title">함께 논의하고 조정하는 AI 거버넌스</div><div class="track-sub">윤리원칙, 사회적 영향분석, 공론장, 모두의 AI 실험실을 통해 논의와 조정의 절차를 만듭니다.</div></div><div class="chev">⌄</div></div>
+            <div class="track-body"><div class="track-body-inner"><div><p>AI 정책은 기술 전문가만의 의사결정으로 완성되기 어렵습니다. AI가 사회 전반에 영향을 미치는 만큼, 정부 안팎의 다양한 논의 절차를 통해 위험과 기회를 조정하는 과정이 필요합니다. 행동계획은 윤리원칙 고도화, AI 공론장, 사회적 영향분석, 모두의 AI 실험실을 통해 참여의 통로를 만들고자 합니다.</p><ul class="action-list"><li>AI 윤리원칙을 고도화하고 현장별 자율점검 체계를 정비합니다.</li><li>AI 공론장을 통해 사회적 쟁점을 수집·분석·숙의하는 절차를 만듭니다.</li><li>모두의 AI 실험실을 통해 국민이 AI로 사회문제를 직접 해결하는 경험을 만듭니다.</li></ul></div><aside class="track-side"><div class="side-title">주요 연결 부처</div><div class="agency-row"><span class="agency">국가AI전략위원회</span><span class="agency">국무조정실</span><span class="agency">행정안전부</span><span class="agency">과기정통부</span><span class="agency">교육부</span></div><div class="side-title">연결되는 행동계획 영역</div><div class="plan-tags"><span class="plan-tag">AI 윤리</span><span class="plan-tag">AI 공론장</span><span class="plan-tag">모두의 AI 실험실</span></div><div class="note">이 트랙은 개별 사업을 넘어서 AI 정책의 방향을 계속 점검하고 조정하는 절차를 보여주는 데 초점을 둡니다.</div></aside></div></div>
+          </article>
+
+          <article class="track" data-group="foundation">
+            <div class="track-head" tabindex="0" role="button" aria-expanded="false"><div class="track-icon">🌐</div><div><div class="track-kicker">Global contribution</div><div class="track-title">한국형 포용적 AI 모델의 확산</div><div class="track-sub">AI 기본사회를 국내 정책을 넘어 국제사회와 공유할 수 있는 모델로 발전시킵니다.</div></div><div class="chev">⌄</div></div>
+            <div class="track-body"><div class="track-body-inner"><div><p>AI 기본사회는 국내 복지·교육·의료 정책에만 머무르지 않습니다. 행동계획은 포용적 AI 모델을 국제사회와 공유하고, 글로벌 얼라이언스를 통해 AI 전환의 사회적 기준을 논의하는 방향도 포함합니다.</p><ul class="action-list"><li>국내 AI 기본사회 사례를 수집하고 국제사회와 공유합니다.</li><li>해외 유관 네트워크와 공조체계를 구축합니다.</li><li>포용적 AI, 공익 AI, AI 민주주의를 한국형 기여 모델로 정리합니다.</li></ul></div><aside class="track-side"><div class="side-title">주요 연결 부처</div><div class="agency-row"><span class="agency">과기정통부</span><span class="agency">외교부</span><span class="agency">공동 추진 부처</span></div><div class="side-title">연결되는 행동계획 영역</div><div class="plan-tags"><span class="plan-tag">글로벌 AI 이니셔티브</span><span class="plan-tag">AI 기본사회 얼라이언스</span></div><div class="note">마지막 메시지는 “한국만 잘하자”가 아니라 “포용적 AI의 국제적 모델을 만들자”로 가면 좋습니다.</div></aside></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="section soft">
+      <div class="container">
+        <div class="label">Progress</div>
+        <h2 class="section-title balance">지금 어디까지 왔고,<br>앞으로 어디로 가나요?</h2>
+        <p class="section-copy">이 타임라인은 내부 논의자료와 행동계획을 바탕으로, ‘개념 논의 → 행동계획 → 연구와 설계 → 실행 준비 → 확산’의 흐름을 대중적으로 다시 정리한 것입니다.</p>
+        <div class="timeline">
+          <div class="time-row"><div class="time-date">2025.11</div><div class="time-line"><div class="time-dot"></div></div><div class="time-box"><h3>AI 기본사회 개념 논의 시작</h3><p>세미나와 전문가 논의를 통해 AI 기본사회가 어떤 사회적 목표를 가져야 하는지 논의합니다.</p></div></div>
+          <div class="time-row"><div class="time-date">2026.01</div><div class="time-line"><div class="time-dot"></div></div><div class="time-box"><h3>시민사회와의 간담회</h3><p>AI 전환이 국민의 삶과 권리에 미치는 영향을 놓고 다양한 이해관계자의 의견을 수렴합니다.</p></div></div>
+          <div class="time-row"><div class="time-date">2026.02</div><div class="time-line"><div class="time-dot"></div></div><div class="time-box"><h3>대한민국 인공지능 행동계획 발표</h3><p>AI 혁신 생태계, 범국가 AI 기반 대전환, 글로벌 AI 기본사회 기여를 포함한 국가 차원의 실행 구조가 제시됩니다.</p></div></div>
+          <div class="time-row now"><div class="time-date">2026.06</div><div class="time-line"><div class="time-dot"></div></div><div class="time-box"><h3>핵심 과제 연구와 실행 설계 <span class="badge-now">현재</span></h3><p>AI 기본사회 구축을 위한 핵심 과제 발굴 연구와 분야별 실행계획이 구체화되는 단계입니다.</p></div></div>
+          <div class="time-row"><div class="time-date">2026 하반기</div><div class="time-line"><div class="time-dot"></div></div><div class="time-box"><h3>공론장·실험실·서비스의 가시화 <span class="badge-next">다음 단계</span></h3><p>AI 공론장, 모두의 AI 실험실, 모두의 AI 서비스, 복지·의료·안전 관련 실행계획이 시민 체감형 프로그램으로 이어질 수 있습니다.</p></div></div>
+          <div class="time-row"><div class="time-date">2027 이후</div><div class="time-line"><div class="time-dot"></div></div><div class="time-box"><h3>지역과 글로벌로 확산</h3><p>돌봄 실증, 의료 협진, 생애경제 지원, 글로벌 얼라이언스 등 중장기 과제로 확장됩니다.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources" class="section">
+      <div class="container">
+        <div class="label">Related public materials</div>
+        <h2 class="section-title balance">2026년 공개자료와<br>후속 움직임</h2>
+        <p class="section-copy">이 영역은 AI 기본사회와 맞닿아 실제로 움직이고 있는 부처별 자료를 모은 것입니다. 2026년 1월 이후 공개된 자료를 우선 배치했고, 의료·복지·피해지원·노동·공공데이터·문화·개인정보 등 여러 흐름이 어떻게 같은 방향으로 모이는지 볼 수 있도록 정리했습니다.</p>
+        <div class="resource-grid">
+          <a class="resource" href="https://www.mohw.go.kr/board.es?act=view&bid=0027&list_no=1490379&mid=a10503010100&nPage=1&tag=" target="_blank" rel="noopener"><small>보건복지부 · 2026.04.30</small><h3>AI 기본의료 전문가 정책 간담회</h3><p>지역·필수·공공의료 공백을 AI 대전환으로 보완하는 방향을 논의한 자료입니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156758945" target="_blank" rel="noopener"><small>보건복지부 · 2026.04.29</small><h3>사회보장 AX 미래전략 심포지엄</h3><p>AI와 데이터를 활용한 복지·돌봄 혁신 전략과 국민 체감형 서비스 방향을 다룹니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156754399" target="_blank" rel="noopener"><small>보건복지부 · 2026.03.25</small><h3>복지·돌봄 AI 신속 상용화</h3><p>복지·돌봄 현장에 AI 응용제품을 빠르게 도입하기 위한 지원사업 착수 자료입니다.</p></a>
+          <a class="resource" href="https://www.mogef.go.kr/nw/enw/nw_enw_s001d.do?bbtSn=713441&mid=mda700" target="_blank" rel="noopener"><small>성평등가족부 · 2026.04.16</small><h3>디지털성범죄 원스톱 지원</h3><p>디지털성범죄 피해자 지원 현황과 삭제·상담·수사·법률 연계 지원 흐름을 보여줍니다.</p></a>
+          <a class="resource" href="https://whatsnew.mofe.go.kr/mec/ots/dif/view.do?comBaseCd=DIFGODEPRT&difGovDepart1=DIFGODR012&difSer=5ceb4d36-e4dc-4d0b-9551-7a591257befb&temp=2026&temp2=HALF001" target="_blank" rel="noopener"><small>성평등가족부 · 2026 상반기</small><h3>디지털 성범죄 피해 지원체계 강화</h3><p>중앙·지역 센터 인력 증원, 협업 시스템, AI 기반 아동·청소년 온라인 성착취 대응을 정리한 자료입니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156750002" target="_blank" rel="noopener"><small>고용노동부 · 2026.05.14</small><h3>AI 고용서비스 확대</h3><p>AI 일자리 매칭과 잡케어 등 구직자·기업이 체감하는 디지털 고용서비스 사례를 다룹니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156753036" target="_blank" rel="noopener"><small>고용노동부 · 2026.04.06</small><h3>AI 시대 미래 일자리 논의</h3><p>AI와 인구구조 변화 속에서 일자리 변화와 고용안정 방향을 논의한 자료입니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156765090" target="_blank" rel="noopener"><small>고용노동부 · 2026.06.04</small><h3>노동시장 변화 진단</h3><p>청년, AI, 플랫폼 노동 등 변화하는 노동시장 이슈를 연구·통계 기반으로 살펴봅니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156764701" target="_blank" rel="noopener"><small>행정안전부 · 2026.06.01</small><h3>차세대 인공지능정부 인프라</h3><p>국가정보자원관리원 운영 전환을 통해 공공 AI 서비스의 안정성과 연속성을 높이는 흐름입니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156764699" target="_blank" rel="noopener"><small>행정안전부 · 2026.06.01</small><h3>AI·고가치 공공데이터 개방</h3><p>AI 기업 육성과 공공데이터 활용을 위해 고가치 데이터를 단계적으로 개방하는 자료입니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156750560" target="_blank" rel="noopener"><small>행정안전부 · 2026.03.24</small><h3>AI 정부 서비스 사례집</h3><p>공공부문 AI 전환을 실제 서비스 사례 중심으로 설명하는 참고 자료입니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156742576" target="_blank" rel="noopener"><small>개인정보보호위원회 · 2026.02.02</small><h3>AI 프라이버시 민관 정책협의회</h3><p>AI 확산에 따른 데이터 처리, 리스크 관리, 정보주체 권리 논의를 제도적으로 연결합니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/archive/expDocView.do?docId=41579" target="_blank" rel="noopener"><small>문화체육관광부 · 2026.02.26</small><h3>생성형 AI 학습 공정이용 안내서</h3><p>창작자 보호와 AI 학습 활용의 균형을 다루며 문화 AX·저작권 논의와 연결됩니다.</p></a>
+          <a class="resource" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156752014" target="_blank" rel="noopener"><small>과학기술정보통신부 · 2026.03.31</small><h3>공공 정보화 사업 수요 발표</h3><p>공공부문 디지털·AI 전환의 예산과 사업 수요를 확인할 수 있는 자료입니다.</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="container">
+        <div class="label">Closing message</div>
+        <h2 class="section-title balance">AI 기본사회는<br>기술 발전의 방향을 묻는 질문입니다</h2>
+        <p class="section-copy">얼마나 강한 AI를 만들 것인가도 중요합니다. 그러나 그만큼 중요한 것은 AI의 혜택이 누구에게 닿는지, AI로 인한 위험을 누가 감당하는지, 그리고 사회가 어떤 절차로 그 방향을 결정하는지입니다. 대한민국의 AI 기본사회는 기술 발전과 사회적 포용이 함께 가는 길을 찾기 위한 실행형 비전입니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="source-note">시안 기준: 2026년 6월 9일 사회분과 내부 논의자료 및 대한민국 인공지능 행동계획(안) 내용을 바탕으로 대중 설명형 웹페이지로 재구성.</div>
+      <div>Prototype v4 · KR</div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.track-head').forEach(head=>{
+      head.addEventListener('click',()=>toggleTrack(head));
+      head.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleTrack(head); }});
+    });
+    function toggleTrack(head){
+      const track=head.closest('.track');
+      const isOpen=track.classList.toggle('open');
+      head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        const f=btn.dataset.filter;
+        document.querySelectorAll('.track').forEach(t=>{
+          t.style.display=(f==='all'||t.dataset.group===f)?'block':'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
